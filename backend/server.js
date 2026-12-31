@@ -7,9 +7,11 @@ require("dotenv").config();
 const app = express();
 
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        "https://your-app-name.vercel.app" // replace with your actual Vercel URL
+    ]
 }));
-app.use(express.json());
 
 // Demo user store. In a real application, use a database.
 let users = [];
